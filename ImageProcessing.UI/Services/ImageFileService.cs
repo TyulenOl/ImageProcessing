@@ -17,6 +17,14 @@ public static class ImageFileService
         return new ImageData(grayscale.PixelHeight, grayscale.PixelWidth, pixels);
     }
 
+    public static void SavePng(BitmapSource image, string path)
+    {
+        var encoder = new PngBitmapEncoder();
+        encoder.Frames.Add(BitmapFrame.Create(image));
+        using var stream = File.Create(path);
+        encoder.Save(stream);
+    }
+
     public static BitmapSource CreateBitmap(ImageData image)
     {
         var bitmap = BitmapSource.Create(image.Width, image.Height, 96, 96,

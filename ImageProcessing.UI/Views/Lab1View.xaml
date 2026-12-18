@@ -1,0 +1,51 @@
+<UserControl x:Class="SIOVI.Views.Lab1View"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:SIOVI.Controls"
+             xmlns:scottPlot="clr-namespace:ScottPlot.WPF;assembly=ScottPlot.WPF">
+    <Grid Margin="12">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="320" />
+        </Grid.ColumnDefinitions>
+
+        <Grid Margin="0,0,12,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <GroupBox Header="Исходное изображение" Margin="0,0,6,6" Padding="8">
+                <Image x:Name="OriginalImage" Stretch="Uniform" />
+            </GroupBox>
+            <GroupBox Grid.Column="1" Header="Гистограмма исходного изображения"
+                      Margin="6,0,0,6" Padding="4">
+                <scottPlot:WpfPlot x:Name="OriginalHistogram" />
+            </GroupBox>
+            <GroupBox Grid.Row="1" Header="Результат обработки" Margin="0,6,6,0" Padding="8">
+                <Image x:Name="ProcessedImage" Stretch="Uniform" />
+            </GroupBox>
+            <GroupBox Grid.Row="1" Grid.Column="1" Header="Гистограмма результата"
+                      Margin="6,6,0,0" Padding="4">
+                <scottPlot:WpfPlot x:Name="ProcessedHistogram" />
+            </GroupBox>
+        </Grid>
+
+        <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Disabled">
+            <StackPanel x:Name="ControlsPanel">
+                <controls:ImageSelectorControl x:Name="ImageSelector" Margin="0,0,0,12" ShowFullPath="True"
+                                               FileSelected="ImageSelector_FileSelected" />
+                <controls:AlgorithmSelectorControl x:Name="AlgorithmSelector" Margin="0,0,0,12"
+                                                   SettingsChanged="AlgorithmSelector_SettingsChanged" />
+                <Button x:Name="ApplyButton" Content="Применить" Padding="8,6" IsEnabled="False"
+                        Click="Apply_Click" />
+                <TextBlock x:Name="ErrorText" Foreground="DarkRed" TextWrapping="Wrap" Margin="0,8,0,0" />
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

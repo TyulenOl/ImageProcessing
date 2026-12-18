@@ -1,0 +1,47 @@
+<UserControl x:Class="SIOVI.Controls.AlgorithmSelectorControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:models="clr-namespace:SIOVI.Models">
+    <GroupBox x:Name="AlgorithmGroup" Header="Алгоритм" Padding="8">
+        <StackPanel>
+            <ComboBox x:Name="AlgorithmList" DisplayMemberPath="Name" Padding="5,4"
+                      AutomationProperties.Name="{Binding Header, ElementName=AlgorithmGroup}"
+                      SelectionChanged="AlgorithmList_SelectionChanged" />
+            <ItemsControl x:Name="ParametersList" SourceUpdated="ParameterInput_SourceUpdated">
+                <ItemsControl.Resources>
+                    <DataTemplate DataType="{x:Type models:NumericParameter}">
+                        <StackPanel Margin="0,8,0,0">
+                            <DockPanel>
+                                <TextBox x:Name="ParameterInput" DockPanel.Dock="Right" Width="80" Padding="4,3"
+                                         AutomationProperties.Name="{Binding Name}"
+                                         Text="{Binding Value, UpdateSourceTrigger=PropertyChanged, NotifyOnSourceUpdated=True}" />
+                                <Label Target="{Binding ElementName=ParameterInput}" Padding="0,0,6,0"
+                                       VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding Name}" TextWrapping="Wrap" />
+                                </Label>
+                            </DockPanel>
+                            <TextBlock Text="{Binding Hint}" TextWrapping="Wrap" Margin="0,3,0,0"
+                                       Foreground="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}" />
+                        </StackPanel>
+                    </DataTemplate>
+                    <DataTemplate DataType="{x:Type models:SelectionParameter}">
+                        <Grid Margin="0,8,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Label Target="{Binding ElementName=Choice}" VerticalAlignment="Center" Padding="0,0,6,0">
+                                <TextBlock Text="{Binding Name}" TextWrapping="Wrap" />
+                            </Label>
+                            <ComboBox x:Name="Choice" Grid.Column="1" ItemsSource="{Binding Items}"
+                                      DisplayMemberPath="Name" AutomationProperties.Name="{Binding Name}"
+                                      SelectedItem="{Binding SelectedItem, Mode=TwoWay, NotifyOnSourceUpdated=True}" />
+                        </Grid>
+                    </DataTemplate>
+                </ItemsControl.Resources>
+            </ItemsControl>
+            <TextBlock x:Name="NoParametersText" Text="У этого алгоритма нет параметров."
+                       Margin="0,8,0,0" TextWrapping="Wrap" Visibility="Collapsed" />
+        </StackPanel>
+    </GroupBox>
+</UserControl>

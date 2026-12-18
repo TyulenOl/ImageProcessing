@@ -1,0 +1,115 @@
+<UserControl x:Class="SIOVI.Views.Lab2View"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:SIOVI.Controls">
+    <UserControl.Resources>
+        <Style x:Key="Placeholder" TargetType="TextBlock">
+            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="TextAlignment" Value="Center" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}" />
+            <Setter Property="Visibility" Value="Collapsed" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding Source}" Value="{x:Null}">
+                    <Setter Property="Visibility" Value="Visible" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="MetricValue" TargetType="TextBlock">
+            <Setter Property="HorizontalAlignment" Value="Right" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Text" Value="-" />
+        </Style>
+    </UserControl.Resources>
+
+    <Grid Margin="12">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="340" />
+        </Grid.ColumnDefinitions>
+        <Grid Margin="0,0,12,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <UniformGrid Columns="2" Margin="-5,0,-5,12">
+                <GroupBox x:Name="InputImageGroup" Header="Исходное изображение" Margin="5,0" Padding="8">
+                    <Image x:Name="InputImage" Stretch="Uniform" />
+                </GroupBox>
+                <GroupBox Header="После фильтрации" Margin="5,0" Padding="8">
+                    <Image x:Name="FilteredImage" Stretch="Uniform" />
+                </GroupBox>
+            </UniformGrid>
+
+            <GroupBox Grid.Row="1" Header="Результаты измерений" Padding="12,8">
+                <Grid>
+                    <Grid.Resources>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Margin" Value="0,5" />
+                        </Style>
+                    </Grid.Resources>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="1" Text="Уровень шума" />
+                    <TextBlock x:Name="NoiseLevelText" Grid.Row="1" Grid.Column="1" Style="{StaticResource MetricValue}" />
+                    
+                    <TextBlock Grid.Row="2" Text="Эффективность сглаживания"/>
+                    <TextBlock x:Name="SmoothingEffectivenessNoiseText" Grid.Row="2" Grid.Column="1" Style="{StaticResource MetricValue}" />
+                    
+                    <TextBlock Grid.Row="3" Text="Сохранение ступенчатых перепадов и отсутствие искажений"/>
+                    <TextBlock x:Name="MaintainingStepDifferencesErrorText" Grid.Row="3" Grid.Column="1" Style="{StaticResource MetricValue}" />
+                    
+                    <TextBlock Grid.Row="4" Text="Время фильтрации, мкс/пикс" />
+                    <TextBlock x:Name="TimeText" Grid.Row="4" Grid.Column="1" Style="{StaticResource MetricValue}" />
+                </Grid>
+            </GroupBox>
+
+            <DockPanel Grid.Row="2" Margin="0,10,0,0" LastChildFill="False">
+                <controls:SaveImageButton x:Name="SaveFilteredButton" DockPanel.Dock="Right" Content="Сохранить результат"
+                                          Source="{Binding Source, ElementName=FilteredImage}" FileName="filtered.png"
+                                          Click="SaveImage_Click" IsEnabled="False" Padding="10,5" />
+                <controls:SaveImageButton x:Name="SaveNoisyButton" DockPanel.Dock="Right" Content="Сохранить с шумом"
+                                          Source="{Binding Source, ElementName=InputImage}" FileName="noisy.png"
+                                          Click="SaveImage_Click" IsEnabled="False" Padding="10,5" Margin="0,0,8,0" />
+            </DockPanel>
+            <TextBlock x:Name="ErrorText" Grid.Row="3" Margin="0,8,0,0" Foreground="DarkRed" TextWrapping="Wrap" />
+        </Grid>
+
+        <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel x:Name="ControlsPanel">
+                <controls:ImageSelectorControl x:Name="ImageSelector" Margin="0,0,0,8" ShowFullPath="True"
+                                               FileSelected="ImageSelector_FileSelected" />
+                <controls:AlgorithmSelectorControl x:Name="NoiseSelector" Header="Шум"
+                                                   SettingsChanged="NoiseSelector_SettingsChanged" />
+                <Grid Margin="0,6,0,10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Button x:Name="AddNoiseButton" Content="Добавить шум" Padding="8,5" IsEnabled="False"
+                            Click="AddNoise_Click" />
+                    <Button x:Name="ResetNoiseButton" Grid.Column="1" Content="Убрать шум" Padding="12,5"
+                            Margin="8,0,0,0" IsEnabled="False" Click="ResetNoise_Click" />
+                </Grid>
+                <controls:AlgorithmSelectorControl x:Name="FilterSelector" Header="Сглаживающий фильтр"
+                                                   SettingsChanged="FilterSelector_SettingsChanged" />
+                <Button x:Name="ApplyFilterButton" Content="Фильтровать изображение" Padding="8,5"
+                        Margin="0,6,0,0" IsEnabled="False" Click="ApplyFilter_Click" />
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>
