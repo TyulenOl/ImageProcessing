@@ -4,8 +4,8 @@ using Core.Algorithms.Histogram;
 using Core.Models;
 using ImageProcessing.Cl;
 
-var originDirectory = "D:\\Tyulenev\\c#\\SIOVI\\ImageProcessing.Cl\\Origin";
-var resultsDirectory = "D:\\Tyulenev\\c#\\SIOVI\\ImageProcessing.Cl\\Results";
+var originDirectory = "C:\\Tyulenev\\ImageProcessing\\ImageProcessing.Cl\\Origin";
+var resultsDirectory = "C:\\Tyulenev\\ImageProcessing\\ImageProcessing.Cl\\Results";
 
 var originImagesDirectory = Path.Combine(originDirectory, "Images");
 var originHistogramsDirectory = Path.Combine(originDirectory, "Histograms");
@@ -26,8 +26,6 @@ var algorithms = new List<(string Name, IImageProcessingAlgorithm Algorithm)>
     ("linear", new LinearContrastAlgorithm(50, 200)),
     ("inverted", new InvertedContrastAlgorithm()),
     ("slicing", new BrightnessSlicingAlgorithm(50, 200)),
-    ("uniform", new UniformHistogramAlgorithm()),
-    ("exponential", new ExponentialHistogramAlgorithm(alpha: 0.02)),
     ("rayleigh", new RayleighHistogramAlgorithm(alpha: 70)),
     ("power", new PowerHistogramAlgorithm()),
     ("hyperbolic", new HyperbolicHistogramAlgorithm())

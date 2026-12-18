@@ -25,6 +25,6 @@ public class HistogramPlotter
         plot.YLabel("Количество пикселей");
         plot.XLabel("Яркость");
 
-        plot.SavePng(path, 1200, 600);
+        plot.SavePng(path, 640, 360);
     }
 }
